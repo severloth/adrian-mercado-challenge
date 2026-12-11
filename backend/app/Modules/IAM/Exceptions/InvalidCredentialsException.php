@@ -2,9 +2,10 @@
 
 namespace App\Modules\IAM\Exceptions;
 
+use Illuminate\Contracts\Debug\ShouldntReport;
 use RuntimeException;
 
-class InvalidCredentialsException extends RuntimeException
+class InvalidCredentialsException extends RuntimeException implements ShouldntReport
 {
     public function __construct()
     {

@@ -27,7 +27,6 @@ class LoginAction
         return __('iam.attributes');
     }
 
-    /** @return array{user: User, token: string} */
     public function handle(string $email, string $password): array
     {
         $user = User::where('email', $email)->first();

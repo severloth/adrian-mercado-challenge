@@ -7,9 +7,7 @@ use Illuminate\Support\Arr;
 
 class ModuleTranslationLoader implements TranslationLoaderContract
 {
-    public function __construct(private readonly string $modulesPath)
-    {
-    }
+    public function __construct(private readonly string $modulesPath) {}
 
     public function load(string $locale): array
     {
@@ -39,7 +37,6 @@ class ModuleTranslationLoader implements TranslationLoaderContract
         return md5($signature);
     }
 
-    /** @return array<string, string> */
     private function files(string $locale): array
     {
         if (! preg_match('/^[a-z]{2}$/', $locale)) {

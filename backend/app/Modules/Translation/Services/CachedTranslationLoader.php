@@ -11,8 +11,7 @@ class CachedTranslationLoader implements TranslationLoaderContract
         private readonly TranslationLoaderContract $inner,
         private readonly CacheRepository $cache,
         private readonly int $ttl,
-    ) {
-    }
+    ) {}
 
     public function load(string $locale): array
     {
