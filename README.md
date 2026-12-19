@@ -1,3 +1,19 @@
+## English summary
+
+**Real-time auction platform** (technical challenge for Adrián Mercado Subastas). Each lot opens and closes at a fixed date and time and accepts bids that beat the current price by at least the minimum increment; when a lot closes, the highest bidder wins. Price, leading bidder and countdown update live for everyone over WebSockets.
+
+- **Backend:** Laravel 13 (PHP 8.4) modular monolith with `Auction`, `IAM` and `Translation` modules, built with Laravel Actions and repository contracts; token authentication with Laravel Sanctum.
+- **Real time:** Laravel Reverb (WebSockets) and Redis queues.
+- **Data:** MySQL 8.4; Redis 7 for cache and queues.
+- **Concurrency:** bids run in a transaction with `SELECT … FOR UPDATE`, backed by a `UNIQUE(auction_id, amount)` constraint; money is stored as `DECIMAL(12,2)` and handled with bcmath (no floats).
+- **Frontend:** Vue 3 + Vite + Pinia + Vue Router, with Laravel Echo for live updates.
+- **Tests:** Pest on the backend, 41 tests run against MySQL (one per Action plus an end-to-end auction flow).
+- **Run locally:** `docker compose up -d --build` (requires Docker).
+
+*The full technical documentation below is in Spanish.*
+
+---
+
 # Subastas en tiempo real — Challenge Adrián Mercado Subastas
 
 Aplicación de subastas por tiempo: cada lote abre y cierra en una fecha fija, acepta ofertas que superen la actual
